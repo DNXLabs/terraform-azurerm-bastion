@@ -11,10 +11,8 @@ locals {
   rg_name = var.resource_group.create ? azurerm_resource_group.this[0].name : data.azurerm_resource_group.existing[0].name
   rg_loc  = var.resource_group.create ? azurerm_resource_group.this[0].location : (try(var.resource_group.location, null) != null ? var.resource_group.location : data.azurerm_resource_group.existing[0].location)
 
-  # Bastion name rules are lenient, but keep consistent with other modules
-  base_bastion_name_raw = "bas-${local.prefix}-${try(var.bastion.name_suffix, "001")}"
-  base_bastion_name     = substr(replace(lower(local.base_bastion_name_raw), "/[^0-9a-z-]/", "-"), 0, 63)
-  bastion_name          = coalesce(try(var.bastion.name, null), local.base_bastion_name)
+  # Resource names: use var.name directly as the full name
+  bastion_name = var.name
 
   sku              = try(var.bastion.sku, "Standard")
   is_developer_sku = lower(local.sku) == "developer"

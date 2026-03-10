@@ -58,7 +58,6 @@ variable "bastion" {
   description = "Bastion Host configuration."
   type = object({
     name        = optional(string)
-    name_suffix = optional(string, "001")
 
     # Basic | Standard | Premium | Developer
     sku = optional(string, "Standard")
